@@ -1,14 +1,15 @@
 # syntax=docker/dockerfile:1
 
-# Build: same Maven line as the wrapper, dependencies cached between builds.
-FROM maven:3.9-eclipse-temurin-21 AS build
+# Build: same Maven as the wrapper (3.10.2) on JDK 25 LTS, the JDK the image runs; dependencies cached.
+# Dependabot ignores this image (see .github/dependabot.yml): bump it by hand with the wrapper.
+FROM maven:3.10.2-eclipse-temurin-25 AS build
 WORKDIR /workspace
 COPY pom.xml .
 COPY src ./src
 RUN --mount=type=cache,target=/root/.m2 mvn -B -ntp -DskipTests package
 
 # Run: JRE only, unprivileged user.
-FROM eclipse-temurin:21-jre
+FROM eclipse-temurin:25-jre
 LABEL org.opencontainers.image.title="brazil-macro-mcp" \
       org.opencontainers.image.description="MCP server for cited, fail-closed Banco Central do Brasil data" \
       org.opencontainers.image.source="https://github.com/gharachide/brazil-macro-mcp" \
