@@ -16,3 +16,9 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    ignore:
+      # Build image: keep Maven aligned with the wrapper and the JDK on an LTS
+      # (25). Dependabot proposed maven:3.10.0-eclipse-temurin-27, a non-LTS JDK,
+      # and the container build failed (PR #6). Update it by hand together with
+      # .mvn/wrapper/maven-wrapper.properties.
+      - dependency-name: "maven"

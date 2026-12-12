@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/gharachide/brazil-macro-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/gharachide/brazil-macro-mcp/actions/workflows/ci.yml)
 [![BCB contract](https://github.com/gharachide/brazil-macro-mcp/actions/workflows/bcb-contract.yml/badge.svg)](https://github.com/gharachide/brazil-macro-mcp/actions/workflows/bcb-contract.yml)
-![Java 21](https://img.shields.io/badge/Java-21-blue)
+![Java 25](https://img.shields.io/badge/Java-25-blue)
 ![Spring AI 2.1](https://img.shields.io/badge/Spring%20AI-2.1-green)
 ![License: MIT](https://img.shields.io/badge/License-MIT-lightgrey)
 
@@ -156,7 +156,7 @@ flowchart LR
 
 ## Quick start
 
-Requires Java 21. The Maven wrapper downloads Maven and checks its SHA-256.
+Requires Java 25. The Maven wrapper downloads Maven and checks its SHA-256.
 
 ```bash
 ./mvnw verify   # builds the jar and runs the test suite
@@ -359,7 +359,7 @@ non-zero circuit state, a rising `stale_fallback` rate, and the share of `outcom
 
 ## Resumo em português
 
-Servidor MCP em Java 21 (Spring Boot 4.2, Spring AI 2.1) que dá a agentes de IA acesso aos dados
+Servidor MCP em Java 25 (Spring Boot 4.2, Spring AI 2.1) que dá a agentes de IA acesso aos dados
 do Banco Central (séries do SGS e expectativas do Focus) com **citação em cada número** e
 **recusa explícita** quando a pergunta não pode ser respondida corretamente. A capitalização de
 taxas e o retorno real são calculados pelo servidor, em aritmética decimal exata. O servidor
