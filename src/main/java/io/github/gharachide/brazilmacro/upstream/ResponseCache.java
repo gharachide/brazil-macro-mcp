@@ -18,8 +18,10 @@ public final class ResponseCache {
             throw new IllegalArgumentException("maxEntries must be at least 1");
         }
         this.entries = new LinkedHashMap<>(16, 0.75f, true) {
+            // Qualified on purpose: inside a LinkedHashMap subclass the simple name Entry
+            // resolves to the inherited Map.Entry, not to ResponseCache.Entry.
             @Override
-            protected boolean removeEldestEntry(Map.Entry<String, Entry> eldest) {
+            protected boolean removeEldestEntry(Map.Entry<String, ResponseCache.Entry> eldest) {
                 return size() > maxEntries;
             }
         };
